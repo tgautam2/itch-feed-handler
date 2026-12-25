@@ -47,6 +47,7 @@ endif()
 
 add_library(itch_core STATIC
   src/platform.cpp
+  src/parser.cpp
 )
 target_include_directories(itch_core PUBLIC include)
 target_link_libraries(itch_core PUBLIC itch_options)
@@ -67,6 +68,7 @@ include(GoogleTest)
 
 add_executable(itch_tests
   tests/test_platform.cpp
+  tests/test_parser.cpp
 )
 target_link_libraries(itch_tests PRIVATE itch_core GTest::gtest_main)
 gtest_discover_tests(itch_tests)
@@ -74,3 +76,7 @@ gtest_discover_tests(itch_tests)
 # Prints timer resolution, calibration and the core layout used for pinning.
 add_executable(itch_sysinfo tools/sysinfo.cpp)
 target_link_libraries(itch_sysinfo PRIVATE itch_core)
+
+# Local check tool: parses a decoded ITCH file and prints counts per type.
+add_executable(itch_parse_count tools/parse_count.cpp)
+target_link_libraries(itch_parse_count PRIVATE itch_core)
