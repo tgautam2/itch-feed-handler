@@ -1,0 +1,24 @@
+# Nasdaq data must never be committed (license, and it is huge)
+data/*
+!data/.gitkeep
+*.gz
+*.bin
+*.itch
+
+# Build output
+build*/
+out/
+cmake-build-*/
+
+# Editor and OS files
+.vs/
+.vscode/
+.idea/
+*.swp
+Thumbs.db
+
+# Nasdaq specification PDFs (links are in the README)
+docs/*.pdf
+
+# Local Claude Code instructions
+CLAUDE.local.md
