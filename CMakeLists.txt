@@ -48,6 +48,7 @@ endif()
 add_library(itch_core STATIC
   src/platform.cpp
   src/parser.cpp
+  src/reference_book.cpp
 )
 target_include_directories(itch_core PUBLIC include)
 target_link_libraries(itch_core PUBLIC itch_options)
@@ -69,6 +70,7 @@ include(GoogleTest)
 add_executable(itch_tests
   tests/test_platform.cpp
   tests/test_parser.cpp
+  tests/test_reference_book.cpp
 )
 target_link_libraries(itch_tests PRIVATE itch_core GTest::gtest_main)
 gtest_discover_tests(itch_tests)
@@ -80,3 +82,7 @@ target_link_libraries(itch_sysinfo PRIVATE itch_core)
 # Local check tool: parses a decoded ITCH file and prints counts per type.
 add_executable(itch_parse_count tools/parse_count.cpp)
 target_link_libraries(itch_parse_count PRIVATE itch_core)
+
+# Local check tool: replays a decoded ITCH file through the reference book.
+add_executable(itch_replay_ref tools/replay_ref.cpp)
+target_link_libraries(itch_replay_ref PRIVATE itch_core)
